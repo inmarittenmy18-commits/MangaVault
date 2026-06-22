@@ -1,179 +1,198 @@
+
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-	<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <title>MangaVault // Pro</title>
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-	<style>
-    	:root { --bg-base: #0b0d17; --bg-card: #151828; --primary: #f72585; --accent: #4cc9f0; --text-main: #ffffff; --border-color: #262b45; }
-    	body { background-color: var(--bg-base); font-family: 'Poppins', sans-serif; color: var(--text-main); margin: 0; padding-bottom: 60px; }
-    	header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(15, 17, 29, 0.8); border-bottom: 1px solid var(--border-color); }
-    	.logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); }
-    	.controls { display: flex; gap: 10px; align-items: center; }
-    	.search-bar, .select-bar { padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: white; }
-    	.btn-neon { background: var(--primary); border: none; padding: 10px 20px; border-radius: 8px; color: white; cursor: pointer; font-weight: bold; }
-    	.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 20px; max-width: 1000px; margin: auto; }
-    	.card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; text-align: center; }
-    	.card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
-    	.btn-cart { background: var(--accent); color: #000; border: none; padding: 8px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-base: #0b0d17; --bg-card: #151828; --primary: #f72585; --accent: #4cc9f0; --text-main: #ffffff; --border-color: #262b45; }
+        body { background-color: var(--bg-base); font-family: 'Poppins', sans-serif; color: var(--text-main); margin: 0; padding-bottom: 60px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(15, 17, 29, 0.8); border-bottom: 1px solid var(--border-color); }
+        .logo { font-size: 1.5rem; font-weight: 900; color: var(--accent); }
+        .controls { display: flex; gap: 10px; align-items: center; }
+        .search-bar, .select-bar { padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: white; }
+        .btn-neon { background: var(--primary); border: none; padding: 10px 20px; border-radius: 8px; color: white; cursor: pointer; font-weight: bold; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 20px; max-width: 1000px; margin: auto; }
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; text-align: center; }
+        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+        .btn-cart { background: var(--accent); color: #000; border: none; padding: 8px; width: 100%; border-radius: 5px; cursor: pointer; margin-top: 10px; }
         .btn-cart:disabled { background: #444; cursor: not-allowed; }
-	</style>
+    </style>
 </head>
 <body>
-	<header>
-    	<div class="logo">MANGAVAULT</div>
-    	<div class="controls">
-        	<input type="text" id="buscador" class="search-bar" placeholder="🔍 Buscar por título o ID..." onkeyup="renderizar()">
-        	<select id="filtro-genero" class="select-bar" onchange="renderizar()">
-            	<option value="Todos">Todos los géneros</option>
-            	<option value="Shonen">Shonen</option>
-                <option value="Shojo">Shojo</option>
-                <option value="Seinen">Seinen</option>
-                <option value="Horror">Horror</option>
-           	 <option value="Romance">Romance</option>
-            </select>
-        	<button class="btn-neon" onclick="abrirCarrito()"><i class="fa-solid fa-cart-shopping"></i> (<span id="count-cart">0</span>)</button>
-    	</div>
-	</header>
- 
-	<main>
- 	   <div style="text-align:center; margin: 20px;">
-        	<button class="btn-neon" onclick="document.getElementById('modal').style.display='flex'">+ Cargar Nuevo Manga</button>
-    	</div>
-    	<div class="products-grid" id="contenedor-productos"></div>
-	</main>
- 
-	<div id="modal-carrito" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; z-index: 2000;">
-    	<div style="background:var(--bg-card); padding:30px; border-radius:15px; width:400px; color:white;">
-            <h2>Tu Carrito</h2>
-        	<div id="lista-carrito" style="max-height: 200px; overflow-y: auto;"></div>
-        	<h3 id="total-carrito">Total: $0</h3>
-        	<button class="btn-neon" onclick="comprar()">Finalizar Compra</button>
-        	<button onclick="document.getElementById('modal-carrito').style.display='none'" style="background:none; border:none; color:#888; cursor:pointer;">Cerrar</button>
-    	</div>
-    </div>
- 
-	<div id="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; z-index: 1000;">
-    	<div style="background:var(--bg-card); padding:30px; border-radius:15px; width:350px;">
-            <h3>Nuevo Manga</h3>
-        	<input type="text" id="id_manga" placeholder="ID Único" style="width:100%; padding:10px; margin-bottom:10px;">
-	        <input type="text" id="titulo" placeholder="Título" style="width:100%; padding:10px; margin-bottom:10px;">
-        	<select id="genero" style="width:100%; padding:10px; margin-bottom:10px; background:var(--bg-base); color:white;">
-          	  <option value="Shonen">Shonen</option>
+    <header>
+        <div class="logo">MANGAVAULT</div>
+        <div class="controls">
+            <input type="text" id="buscador" class="search-bar" placeholder="🔍 Buscar por título o ID..." onkeyup="renderizar()">
+            <select id="filtro-genero" class="select-bar" onchange="renderizar()">
+                <option value="Todos">Todos los géneros</option>
+                <option value="Shonen">Shonen</option>
                 <option value="Shojo">Shojo</option>
                 <option value="Seinen">Seinen</option>
                 <option value="Horror">Horror</option>
                 <option value="Romance">Romance</option>
             </select>
-        	<input type="number" id="precio" placeholder="Precio" style="width:100%; padding:10px; margin-bottom:10px;">
-        	<input type="number" id="stock" placeholder="Stock Inicial" style="width:100%; padding:10px; margin-bottom:10px;">
-        	<input type="text" id="url_imagen" placeholder="URL Imagen" style="width:100%; padding:10px; margin-bottom:10px;">
-        	<button class="btn-neon" onclick="guardarManga()" style="width:100%;">Guardar</button>
-    	</div>
-	</div>
- 
-	<script>
-    	let baseDatos = JSON.parse(localStorage.getItem('manga_db')) || [];
-    	let carrito = [];
- 
-    	function renderizar() {
-        	const busqueda = document.getElementById('buscador').value.toLowerCase();
-  	      const generoSel = document.getElementById('filtro-genero').value;
-        	const cont = document.getElementById('contenedor-productos');
-        	
-        	const filtrados = baseDatos.filter(m =>
-            	(m.titulo.toLowerCase().includes(busqueda) || m.id_manga.toLowerCase().includes(busqueda)) &&
-            	(generoSel === "Todos" || m.genero === generoSel)
-        	);
-        	
+            <button class="btn-neon" onclick="abrirCarrito()"><i class="fa-solid fa-cart-shopping"></i> (<span id="count-cart">0</span>)</button>
+        </div>
+    </header>
+
+    <main>
+        <div style="text-align:center; margin: 20px;">
+            <button class="btn-neon" onclick="abrirModalCarga()">+ Cargar Nuevo Manga</button>
+        </div>
+        <div class="products-grid" id="contenedor-productos"></div>
+    </main>
+
+    <div id="modal-carrito" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; z-index: 2000;">
+        <div style="background:var(--bg-card); padding:30px; border-radius:15px; width:400px; color:white;">
+            <h2>Tu Carrito</h2>
+            <div id="lista-carrito" style="max-height: 200px; overflow-y: auto;"></div>
+            <h3 id="total-carrito">Total: $0</h3>
+            <button class="btn-neon" onclick="comprar()">Finalizar Compra</button>
+            <button onclick="document.getElementById('modal-carrito').style.display='none'" style="background:none; border:none; color:#888; cursor:pointer;">Cerrar</button>
+        </div>
+    </div>
+
+    <div id="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; z-index: 1000;">
+        <div style="background:var(--bg-card); padding:30px; border-radius:15px; width:350px;">
+            <h3>Nuevo Manga</h3>
+            <input type="text" id="id_manga" placeholder="ID Único" style="width:100%; padding:10px; margin-bottom:10px;">
+            <input type="text" id="titulo" placeholder="Título" style="width:100%; padding:10px; margin-bottom:10px;">
+            <select id="genero" style="width:100%; padding:10px; margin-bottom:10px; background:var(--bg-base); color:white;">
+                <option value="Shonen">Shonen</option>
+                <option value="Shojo">Shojo</option>
+                <option value="Seinen">Seinen</option>
+                <option value="Horror">Horror</option>
+                <option value="Romance">Romance</option>
+            </select>
+            <input type="number" id="precio" placeholder="Precio" style="width:100%; padding:10px; margin-bottom:10px;">
+            <input type="number" id="stock" placeholder="Stock Inicial" style="width:100%; padding:10px; margin-bottom:10px;">
+            <input type="text" id="url_imagen" placeholder="URL Imagen" style="width:100%; padding:10px; margin-bottom:10px;">
+            <button class="btn-neon" onclick="guardarManga()" style="width:100%;">Guardar</button>
+            <button onclick="document.getElementById('modal').style.display='none'" style="width:100%; margin-top:10px; background:none; border:1px solid #444; color:#888; cursor:pointer; padding:5px;">Cancelar</button>
+        </div>
+    </div>
+
+    <script>
+        let baseDatos = JSON.parse(localStorage.getItem('manga_db')) || [];
+        let carrito = [];
+
+        function abrirModalCarga() {
+            limpiarFormulario();
+            document.getElementById('modal').style.display='flex';
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('id_manga').value = '';
+            document.getElementById('titulo').value = '';
+            document.getElementById('precio').value = '';
+            document.getElementById('stock').value = '';
+            document.getElementById('url_imagen').value = '';
+            document.getElementById('genero').value = 'Shonen';
+        }
+
+        function renderizar() {
+            const busqueda = document.getElementById('buscador').value.toLowerCase();
+            const generoSel = document.getElementById('filtro-genero').value;
+            const cont = document.getElementById('contenedor-productos');
+            
+            const filtrados = baseDatos.filter(m => 
+                (m.titulo.toLowerCase().includes(busqueda) || m.id_manga.toLowerCase().includes(busqueda)) && 
+                (generoSel === "Todos" || m.genero === generoSel)
+            );
+            
             cont.innerHTML = filtrados.map(m => `
-            	<div class="card">
-  	              <img src="${m.imagen}" alt="${m.titulo}">
+                <div class="card">
+                    <img src="${m.imagen}" alt="${m.titulo}">
                     <h3>${m.titulo}</h3>
                     <p style="font-size: 0.8rem; color:#888;">ID: ${m.id_manga}</p>
                     <p style="color:var(--accent)">${m.genero} | Stock: ${m.stock}</p>
                     <p>$${m.precio}</p>
                     <button class="btn-cart" ${m.stock <= 0 ? 'disabled' : ''} onclick="agregarAlCarrito('${m.id_manga}')">
                         ${m.stock > 0 ? 'Añadir al Carrito' : 'Sin Stock'}
- 	               </button>
+                    </button>
                 </div>
             `).join('');
             document.getElementById('count-cart').innerText = carrito.length;
-    	}
- 
-    	function agregarAlCarrito(id) {
-        	const manga = baseDatos.find(m => m.id_manga === id);
-        	const enCarrito = carrito.filter(item => item.id_manga === id).length;
-        	
-        	if (enCarrito < manga.stock) {
+        }
+
+        function agregarAlCarrito(id) {
+            const manga = baseDatos.find(m => m.id_manga === id);
+            const enCarrito = carrito.filter(item => item.id_manga === id).length;
+            
+            if (enCarrito < manga.stock) {
                 carrito.push(manga);
-            	renderizar();
-        	} else {
-            	alert("No hay más stock disponible de este producto.");
-        	}
-    	}
- 
-    	function abrirCarrito() {
+                renderizar();
+            } else {
+                alert("No hay más stock disponible de este producto.");
+            }
+        }
+
+        function abrirCarrito() {
             document.getElementById('modal-carrito').style.display = 'flex';
-        	const lista = document.getElementById('lista-carrito');
-        	const totalEl = document.getElementById('total-carrito');
-        	let total = 0;
-        	
+            const lista = document.getElementById('lista-carrito');
+            const totalEl = document.getElementById('total-carrito');
+            let total = 0;
+            
             lista.innerHTML = carrito.map((m, i) => {
-            	total += parseFloat(m.precio);
-            	return `
-                	<div style="display:flex; justify-content:space-between; margin:10px 0;">
+                total += parseFloat(m.precio);
+                return `
+                    <div style="display:flex; justify-content:space-between; margin:10px 0;">
                         ${m.titulo} ($${m.precio})
                         <button onclick="quitarDelCarrito(${i})" style="color:red; background:none; border:none; cursor:pointer;">❌</button>
                     </div>
-            	`;
+                `;
             }).join('');
             totalEl.innerText = "Total: $" + total;
-    	}
- 
-    	function quitarDelCarrito(index) {
-        	carrito.splice(index, 1);
-        	abrirCarrito();
-        	renderizar();
-    	}
- 
-    	function comprar() {
-        	if(carrito.length === 0) return alert("El carrito está vacío");
-        	
-        	carrito.forEach(item => {
-            	let manga = baseDatos.find(m => m.id_manga === item.id_manga);
-            	if(manga) manga.stock--;
-        	});
- 
+        }
+
+        function quitarDelCarrito(index) {
+            carrito.splice(index, 1);
+            abrirCarrito();
+            renderizar();
+        }
+
+        function comprar() {
+            if(carrito.length === 0) return alert("El carrito está vacío");
+            
+            carrito.forEach(item => {
+                let manga = baseDatos.find(m => m.id_manga === item.id_manga);
+                if(manga) manga.stock--;
+            });
+
             localStorage.setItem('manga_db', JSON.stringify(baseDatos));
-        	alert("¡Compra exitosa! Disfrute sus mangas.");
-        	
-        	carrito = [];
+            alert("¡Compra exitosa! Disfrute sus mangas.");
+            
+            carrito = [];
             document.getElementById('modal-carrito').style.display = 'none';
-        	renderizar();
-    	}
- 
-    	function guardarManga() {
-        	const id = document.getElementById('id_manga').value;
-        	if (baseDatos.some(m => m.id_manga === id)) return alert("Error: ID duplicado.");
-        	
-        	const nuevo = {
-            	id_manga: id,
-            	titulo: document.getElementById('titulo').value,
-            	genero: document.getElementById('genero').value,
-            	precio: document.getElementById('precio').value,
-            	stock: parseInt(document.getElementById('stock').value) || 0,
-            	imagen: document.getElementById('url_imagen').value
-        	};
- 
-        	baseDatos.push(nuevo);
-        	localStorage.setItem('manga_db', JSON.stringify(baseDatos));
-        	document.getElementById('modal').style.display = 'none';
-        	renderizar();
-    	}
- 
-    	renderizar();
-	</script>
+            renderizar();
+        }
+
+        function guardarManga() {
+            const id = document.getElementById('id_manga').value;
+            if (baseDatos.some(m => m.id_manga === id)) return alert("Error: ID duplicado.");
+            
+            const nuevo = {
+                id_manga: id,
+                titulo: document.getElementById('titulo').value,
+                genero: document.getElementById('genero').value,
+                precio: document.getElementById('precio').value,
+                stock: parseInt(document.getElementById('stock').value) || 0,
+                imagen: document.getElementById('url_imagen').value
+            };
+
+            baseDatos.push(nuevo);
+            localStorage.setItem('manga_db', JSON.stringify(baseDatos));
+            document.getElementById('modal').style.display = 'none';
+            renderizar();
+        }
+
+        renderizar();
+    </script>
 </body>
 </html>
+ 
+
